@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+
+- Updated devDependencies to eliminate 9 vulnerabilities (`vite` 8.0.10 -> 8.4.1, `vitest` and `@vitest/coverage-v8` 4.1.5 -> 4.1.12; overrides for `nanoid`, `postcss`, `serialize-javascript`, `source-map-js`, `terser`). `npm audit` now reports 0 vulnerabilities; all 533 tests pass.
+- Added `.github/dependabot.yml` for weekly npm updates.
+
 ## 0.4.7 - 2026-05-02
 
 ### Changed
