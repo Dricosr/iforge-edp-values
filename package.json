@@ -54,7 +54,7 @@
   },
   "homepage": "https://values.iforge.org/",
   "dependencies": {
-    "mathjs": "15.2.0"
+    "mathjs": "15.3.0"
   },
   "peerDependencies": {
     "mathjs": ">=15.0.0"
