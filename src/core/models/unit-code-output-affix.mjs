@@ -2,6 +2,7 @@ import { assertCatalogValue } from "../base/assert-catalog-value.mjs";
 import { OUTPUT_AFFIX_TYPES } from "../../constants/output-affix-types.mjs";
 import { unitTokenCatalog } from "../../constants/unit-token-catalog.mjs";
 import { OutputAffix } from "./output-affix.mjs";
+import { UNIT_TOKENS } from "../../constants/unit-token-catalog.mjs";
 
 export class UnitCodeOutputAffix extends OutputAffix {
   constructor({ id, unit }) {
@@ -19,6 +20,6 @@ export class UnitCodeOutputAffix extends OutputAffix {
   }
 
   resolveText() {
-    return this.unit ?? "";
+    return this.unit === UNIT_TOKENS.FIXED_NOTATION ? "" : (this.unit ?? "");
   }
 }

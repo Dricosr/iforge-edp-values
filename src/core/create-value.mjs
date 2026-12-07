@@ -15,6 +15,7 @@ import { Output } from "./models/output.mjs";
 import { ValueInput } from "./models/value-input.mjs";
 import { quantityProfileRegistry } from "./quantities/quantity-profile-registry.mjs";
 import { unitConverter } from "./convert-value.mjs";
+import { outputBuilder } from "./services/output-builder.mjs";
 
 export class ValueFactory {
   constructor({
@@ -37,7 +38,7 @@ export class ValueFactory {
     this.quantityProfiles = quantityProfiles;
   }
 
-  create({ id, output, outputId, value, valueType, quantity, unit }) {
+  create({ id, output, outputId, value, valueType, quantity, unit, locale }) {
     if (valueType === VALUE_TYPES.STRING) {
       const internalValue = new InternalValue({ value });
 
@@ -92,7 +93,8 @@ export class ValueFactory {
       value,
       valueType,
       quantity,
-      unit
+      unit,
+      locale
     });
 
     // --- Unit count path (unit === UN) requires integer values ---
@@ -163,19 +165,36 @@ export class ValueFactory {
         };
       }
 
+      if (error instanceof TypeError) {
+        return {
+          ok: false,
+          value: null,
+          error: new ValueInputError({
+            code: DOMAIN.ERROR_CODE_INVALID_INPUT,
+            field: DOMAIN.ERROR_FIELD_INPUT,
+            message: error.message,
+            value: options.value,
+            valueType: options.valueType,
+            quantity: options.quantity,
+            unit: options.unit,
+            cause: error
+          })
+        };
+      }
+
       throw error;
     }
   }
 
   // Returns { numericValue, inputValue, effectiveUnit, hasEmbeddedUnits, isFractionalInput }
-  resolveNumericInput({ value, valueType, quantity, unit }) {
+  resolveNumericInput({ value, valueType, quantity, unit, locale }) {
     // --- Formula path (starts with =) ---
     if (this.formulaParser.isFormula(value)) {
       return this.resolveFormulaInput({ value, valueType, quantity, unit });
     }
 
     // --- Strict number path (unchanged behavior) ---
-    const strictResult = this.tryStrictNumber(value);
+    const strictResult = this.tryStrictNumber(value, locale);
 
     if (strictResult !== null) {
       return { numericValue: strictResult, inputValue: strictResult, effectiveUnit: unit, hasEmbeddedUnits: false, isFractionalInput: false };
@@ -191,7 +210,7 @@ export class ValueFactory {
     }
 
     // --- Number-with-unit path ("2m", "4000mm", "100 degC") ---
-    return this.resolveUnitInput({ value, valueType, quantity, unit });
+    return this.resolveUnitInput({ value, valueType, quantity, unit, locale });
   }
 
   /**
@@ -216,9 +235,9 @@ export class ValueFactory {
     }
   }
 
-  tryStrictNumber(value) {
+  tryStrictNumber(value, locale) {
     try {
-      return this.numberParser.parse(value);
+      return this.numberParser.parse(value, { locale });
     } catch {
       return null;
     }
@@ -291,9 +310,9 @@ export class ValueFactory {
     };
   }
 
-  resolveUnitInput({ value, valueType, quantity, unit }) {
+  resolveUnitInput({ value, valueType, quantity, unit, locale }) {
     try {
-      const parsed = this.unitInputParser.parse(value);
+      const parsed = this.unitInputParser.parse(value, { locale });
       return { numericValue: parsed.value, inputValue: value, effectiveUnit: parsed.unit, hasEmbeddedUnits: false, isFractionalInput: false };
     } catch (error) {
       throw this.normalizeInputError(error, {
@@ -406,12 +425,17 @@ export class ValueFactory {
   }
 
   resolveOutput({ output, outputId, inputUnit, internalValue }) {
-    // Accept any output object that has formatDisplay interface (duck typing)
-    // This supports Output, FractionalInchOutput, and other custom output types
+    // Accept Output instances and custom output implementations with the same interface.
     if (output !== undefined && output !== null) {
-      // Check for Output class instance or any object with id and formatDisplay
       if (output instanceof Output || (typeof output.formatDisplay === "function" && output.id !== undefined)) {
         return output;
+      }
+
+      // Plain configuration objects are resolved through the same builder used by
+      // createValuePreview. This preserves the documented createValue({ output: {...} })
+      // behavior instead of silently discarding the requested unit/precision.
+      if (typeof output === "object") {
+        return outputBuilder.build(output).output;
       }
     }
 

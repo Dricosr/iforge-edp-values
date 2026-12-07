@@ -1,6 +1,6 @@
 {
   "name": "@dricosr/iforge-edp-values",
-  "version": "0.4.7",
+  "version": "0.5.0",
   "description": "Structured engineering values with type, quantity, unit conversion, internal normalization and UI formatting for iForge EDP.",
   "type": "module",
   "main": "./dist/index.cjs.js",

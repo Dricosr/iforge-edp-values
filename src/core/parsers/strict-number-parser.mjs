@@ -1,16 +1,22 @@
 import { DOMAIN } from "../../constants/domain-catalog.mjs";
+import { LOCALES, normalizeDecimalInput } from "../../constants/locale-catalog.mjs";
 
-const STRICT_NUMBER_PATTERN = /^-?\d+(\.\d+)?$/u;
+const STRICT_NUMBER_PATTERN = /^-?\d+(?:[.,]\d+)?$/u;
 
 export class StrictNumberParser {
-  parse(text) {
-    const normalizedText = String(text).trim();
+  parse(text, { locale = LOCALES.EN_US } = {}) {
+    const rawText = String(text).trim();
 
-    if (!STRICT_NUMBER_PATTERN.test(normalizedText)) {
+    if (!STRICT_NUMBER_PATTERN.test(rawText)) {
       throw new Error(`${DOMAIN.ERROR_INVALID_NUMERIC_VALUE_PREFIX}: ${text}`);
     }
 
-    return Number(normalizedText);
+    const parsed = Number(normalizeDecimalInput(rawText, locale));
+    if (!Number.isFinite(parsed)) {
+      throw new Error(`${DOMAIN.ERROR_INVALID_NUMERIC_VALUE_PREFIX}: ${text}`);
+    }
+
+    return parsed;
   }
 }
 

@@ -12,7 +12,17 @@ const QUANTITY_TYPE_ENTRIES = Object.freeze({
   FORCE: "force",
   PRESSURE: "pressure",
   TIME: "time",
-  RATIO: "ratio"
+  RATIO: "ratio",
+  POWER: "power",
+  ENERGY: "energy",
+  FLOW: "flow",
+  VELOCITY: "velocity",
+  DENSITY: "density",
+  TORQUE: "torque",
+  FREQUENCY: "frequency",
+  VOLTAGE: "voltage",
+  CURRENT: "current",
+  RESISTANCE: "resistance"
 });
 
 export class QuantityTypeCatalog extends ReadOnlyCatalog {

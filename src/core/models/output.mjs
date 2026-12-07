@@ -15,9 +15,10 @@ import { EmptyOutputAffix } from "./empty-output-affix.mjs";
 import { OutputAffix } from "./output-affix.mjs";
 import { UnitCodeOutputAffix } from "./unit-code-output-affix.mjs";
 import { UnitSymbolOutputAffix } from "./unit-symbol-output-affix.mjs";
+import { applyDecimalSeparator } from "../../constants/locale-catalog.mjs";
 
 export class Output {
-  constructor({ id, unit, precision, prefix, suffix, showUnit = true, booleanLabels }) {
+  constructor({ id, unit, precision, prefix, suffix, showUnit = true, booleanLabels, locale }) {
     if (unit !== undefined && unit !== null) {
       assertCatalogValue(unit, unitTokenCatalog, "UNIT_TOKENS");
     }
@@ -31,6 +32,7 @@ export class Output {
     this.prefix = this.resolvePrefixAffix(prefix);
     this.suffix = this.resolveInitialSuffixAffix(suffix, unit, showUnit);
     this.booleanLabels = booleanLabels ?? null;
+    this.locale = locale ?? null;
 
     Object.freeze(this);
   }
@@ -178,7 +180,8 @@ export class Output {
       prefix: this.resolveOverrideAffix(options.prefix, this.prefix),
       suffix: this.resolveOverrideSuffixAffix(options.suffix, resolvedUnit, resolvedShowUnit),
       showUnit: resolvedShowUnit,
-      booleanLabels: options.booleanLabels ?? this.booleanLabels
+      booleanLabels: options.booleanLabels ?? this.booleanLabels,
+      locale: options.locale ?? this.locale
     });
   }
 
@@ -201,7 +204,10 @@ export class Output {
       return String(input.internal.value ?? "");
     }
 
-    const numericText = baseNumericValueFormatter.formatNumber(input, outputUnit, this.precision);
+    const numericText = applyDecimalSeparator(
+      baseNumericValueFormatter.formatNumber(input, outputUnit, this.precision),
+      this.locale
+    );
 
     if (!includeAffixes) {
       return numericText;

@@ -103,18 +103,16 @@ src/constants/value-types.mjs
 ```js
 export const VALUE_TYPES = Object.freeze({
   STRING: "string",
-  INTEGER: "integer",
-  FLOAT: "float",
+  NUMBER: "number",
   BOOLEAN: "boolean"
 });
 ```
 
-MVP:
+Tipos de valor atuais:
 
 ```txt
 string
-integer
-float
+number
 boolean
 ```
 
@@ -150,7 +148,17 @@ export const QUANTITY_TYPES = Object.freeze({
   FORCE: "force",
   PRESSURE: "pressure",
   TIME: "time",
-  RATIO: "ratio"
+  RATIO: "ratio",
+  POWER: "power",
+  ENERGY: "energy",
+  FLOW: "flow",
+  VELOCITY: "velocity",
+  DENSITY: "density",
+  TORQUE: "torque",
+  FREQUENCY: "frequency",
+  VOLTAGE: "voltage",
+  CURRENT: "current",
+  RESISTANCE: "resistance"
 });
 ```
 
@@ -168,22 +176,28 @@ src/constants/internal-units.mjs
 
 ```js
 export const INTERNAL_UNITS = Object.freeze({
-  bool: null,
-  count: null,
-
+  bool: "bool",
+  count: "un",
   length: "m",
   area: "m^2",
   volume: "m^3",
-
   angle: "rad",
   temperature: "degC",
-
   mass: "kg",
   force: "N",
   pressure: "Pa",
   time: "s",
-
-  ratio: null
+  ratio: "percent",
+  power: "W",
+  energy: "J",
+  flow: "m^3/s",
+  velocity: "m/s",
+  density: "kg/m^3",
+  torque: "N*m",
+  frequency: "Hz",
+  voltage: "V",
+  current: "A",
+  resistance: "ohm"
 });
 ```
 
@@ -200,6 +214,17 @@ Decisões:
 | Força      |           `N` |
 | Pressão    |          `Pa` |
 | Tempo       |           `s` |
+| Razão       |      `percent` |
+| Potência    |           `W` |
+| Energia     |           `J` |
+| Vazão       |       `m^3/s` |
+| Velocidade  |         `m/s` |
+| Densidade   |     `kg/m^3` |
+| Torque      |         `N*m` |
+| Frequência  |          `Hz` |
+| Tensão      |           `V` |
+| Corrente    |           `A` |
+| Resistência |         `ohm` |
 
 Observação importante:
 
@@ -226,14 +251,15 @@ m³
 
 # 8. Separador decimal
 
-Regra definida:
+Regra atual:
 
 ```txt
-Inputs numéricos editáveis devem usar "." como separador decimal.
-Separador de milhar não deve ser aceito no campo editável.
+O armazenamento neutro e a representação da API sempre usam ".".
+O locale en-US usa "." para exibição e edição.
+O locale pt-BR aceita e exibe vírgula decimal, sem separadores de milhar.
 ```
 
-Aceito:
+Aceito em en-US:
 
 ```txt
 10
@@ -243,16 +269,26 @@ Aceito:
 2000.25
 ```
 
-Não aceito:
+Aceito em pt-BR:
 
 ```txt
+10
 10,5
+-10,5
+0,25
+2000,25
+```
+
+Não aceito em nenhum locale:
+
+```txt
 1,000
 1.000,25
 2 000.25
 ```
 
-Motivo: evita ambiguidade em JavaScript, JSON, Math.js, fórmulas, APIs e interoperabilidade.
+Motivo: evita ambiguidade em JavaScript, JSON, Math.js, fórmulas, APIs e interoperabilidade,
+permitindo que o usuário veja e informe valores no formato local esperado.
 
 Parser base:
 
@@ -275,13 +311,13 @@ export function parseNumber(text) {
 Definimos que o sistema deve chegar no máximo a:
 
 ```txt
-0.1 mm
+0.001 mm
 ```
 
 Como comprimento é salvo internamente em metro:
 
 ```txt
-0.1 mm = 0.0001 m
+0.001 mm = 0.000001 m
 ```
 
 Arquivo:
@@ -294,7 +330,7 @@ src/constants/internal-resolution.mjs
 export const INTERNAL_RESOLUTION = Object.freeze({
   length: {
     unit: "m",
-    step: 0.0001
+    step: 0.000001
   },
 
   bool: null,
@@ -376,7 +412,7 @@ Estrutura base:
 
 ```js
 {
-  valueType: "float",
+  valueType: "number",
   quantity: "length",
 
   input: {
@@ -424,13 +460,13 @@ Para as assinaturas atuais consulte o [README](../../README.md).
 Uma fórmula é um input numérico prefixado com `=`. É avaliada no momento da criação usando mathjs `evaluate()`, e o número resultante entra no pipeline padrão (conversão de unidade, resolução interna, validação de tipo). O texto original da fórmula é preservado em `input.value`.
 
 ```js
-createValue({ value: "=sqrt(3^2 + 4^2)", unit: "m", valueType: "float", quantity: "length" });
+createValue({ value: "=sqrt(3^2 + 4^2)", unit: "m", valueType: "number", quantity: "length" });
 // input.value    = "=sqrt(3^2 + 4^2)"
 // internal.value = 5
 // internal.unit  = "m"
 ```
 
-Fórmulas se aplicam aos tipos `float` e `integer`, para todas as grandezas. Um resultado inválido ou não-finito lança `ValueInputError` com código `invalid_formula_expression`.
+Fórmulas se aplicam ao tipo `number`, para todas as grandezas. Um resultado inválido ou não-finito lança `ValueInputError` com código `invalid_formula_expression`.
 
 Para a referência completa de expressões veja [`spec/pt-br/formulas.md`](formulas.md).
 
@@ -802,7 +838,7 @@ createValue({
   id: "outsideDiameter",
   value: 200.25,
   unit: "mm",
-  valueType: "float",
+  valueType: "number",
   quantity: "length",
   output: new Output({ unit: "mm", precision: 1 })
 });
@@ -847,9 +883,12 @@ Todos os símbolos públicos são exportados por `src/index.mjs`. A superfície 
 
 - Constantes de domínio: `VALUE_TYPES`, `QUANTITY_TYPES`, `INTERNAL_UNITS`, `INTERNAL_RESOLUTION`, `UNIT_SYMBOLS`, `OUTPUT_SUFFIX_MODES`, `OUTPUT_AFFIX_TYPES`
 - Funções principais: `createValue`, `tryCreateValue`, `convertValue`, `formatDisplayValue`, `formatEditValue`, `applyInternalResolution`, `getMaxDisplayPrecision`, `resolveDisplayPrecision`, `buildOutput`, `createValuePreview`
+- Armazenamento: `STORAGE_SCHEMA_VERSION`, `toStorageValue`, `fromStorageValue`
+- Aritmética: `addValues`, `subtractValues`, `multiplyValues`, `divideValues`, `compareValues`, `aggregateValues`
+- Locale: `LOCALES`, `applyDecimalSeparator`, `normalizeDecimalInput`
 - Modelos: `Output`, `OutputAffix`, `CustomOutputAffix`, `EmptyOutputAffix`, `UnitCodeOutputAffix`, `UnitSymbolOutputAffix`
-- Catálogos: `OUTPUT_PRESETS`, `PARAMETER_SAMPLES`, `QUANTITY_PROFILES`
-- Perfis de grandeza: `LengthQuantityProfile`, `AreaQuantityProfile`, `VolumeQuantityProfile`, `AngleQuantityProfile`, `TemperatureQuantityProfile`, `MassQuantityProfile`, `ForceQuantityProfile`, `PressureQuantityProfile`, `TimeQuantityProfile`
+- Catálogos: `OUTPUT_PRESETS`, `PARAMETER_SAMPLES`, `QUANTITY_PROFILES`, `MEP_QUANTITY_PROFILES`
+- Perfis de grandeza: `LengthQuantityProfile`, `AreaQuantityProfile`, `VolumeQuantityProfile`, `AngleQuantityProfile`, `TemperatureQuantityProfile`, `MassQuantityProfile`, `ForceQuantityProfile`, `PressureQuantityProfile`, `TimeQuantityProfile`, `RatioQuantityProfile`
 - Parsers: `parseNumber`, `parseBoolean`
 
 Para a lista completa com descrições consulte o [README](../../README.md).
@@ -865,7 +904,7 @@ const value = createValue({
   id: "beam-span",
   value: 2002,
   unit: "mm",
-  valueType: "float",
+  valueType: "number",
   quantity: "length",
   output: new Output({ unit: "m", precision: 0 })
 });
@@ -880,10 +919,10 @@ console.log(formatEditValue(value, { unit: "m", precision: 4 }));
 // "2.0020"
 
 console.log(formatEditValue(value, { unit: "mm", precision: 4 }));
-// "2002.0"
+// "2002.000"
 ```
 
-O último retorna apenas uma casa decimal porque, em `mm`, o máximo permitido é `1`.
+O último retorna três casas decimais porque, em `mm`, o máximo permitido é `3`.
 
 ---
 
@@ -912,11 +951,11 @@ As decisões consolidadas:
 
 10. Pressão interna será salva em Pa.
 
-11. Input numérico editável usa "." como separador decimal.
+11. Input numérico editável usa "." para en-US e "," para pt-BR.
 
-12. Não aceitar separador de milhar no MVP.
+12. Não aceitar separador de milhar.
 
-13. Resolução interna para comprimento é 0.1 mm.
+13. Resolução interna para comprimento é 0.001 mm.
 
 14. A UI não pode exibir nem editar precisão maior que a resolução interna.
 
@@ -935,11 +974,11 @@ As decisões consolidadas:
 
 O MVP original foi entregue. Todos os itens abaixo estão implementados.
 
-**Tipos de valor:** `string`, `integer`, `float`, `boolean`
+**Tipos de valor:** `string`, `number`, `boolean`
 
-**Grandezas:** `bool`, `count`, `length`, `area`, `volume`, `angle`, `temperature`, `mass`, `force`, `pressure`, `time`, `ratio`
+**Grandezas:** `bool`, `count`, `length`, `area`, `volume`, `angle`, `temperature`, `mass`, `force`, `pressure`, `time`, `ratio`, `power`, `energy`, `flow`, `velocity`, `density`, `torque`, `frequency`, `voltage`, `current`, `resistance`
 
-**Funções principais:** `createValue`, `tryCreateValue`, `convertValue`, `applyInternalResolution`, `getMaxDisplayPrecision`, `resolveDisplayPrecision`, `formatDisplayValue`, `formatEditValue`
+**Funções principais:** `createValue`, `tryCreateValue`, `convertValue`, `applyInternalResolution`, `getMaxDisplayPrecision`, `resolveDisplayPrecision`, `formatDisplayValue`, `formatEditValue`, `toStorageValue`, `fromStorageValue`, `addValues`, `subtractValues`, `multiplyValues`, `divideValues`, `compareValues`, `aggregateValues`
 
 **Adições além do MVP original:**
 

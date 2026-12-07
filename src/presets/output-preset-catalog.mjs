@@ -11,6 +11,7 @@ import { TIME_PRESETS } from "./time-presets.mjs";
 import { RATIO_PRESETS } from "./ratio-presets.mjs";
 import { BOOL_PRESETS } from "./bool-presets.mjs";
 import { COUNT_PRESETS } from "./count-presets.mjs";
+import { MEP_PRESETS } from "./mep-presets.mjs";
 
 const OUTPUT_PRESET_ENTRIES = Object.freeze({
   ...LENGTH_PRESETS,
@@ -24,7 +25,8 @@ const OUTPUT_PRESET_ENTRIES = Object.freeze({
   ...TIME_PRESETS,
   ...RATIO_PRESETS,
   ...BOOL_PRESETS,
-  ...COUNT_PRESETS
+  ...COUNT_PRESETS,
+  ...MEP_PRESETS
 });
 
 export class OutputPresetCatalog extends ReadOnlyCatalog {

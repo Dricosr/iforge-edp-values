@@ -15,7 +15,8 @@ export class LengthQuantityProfile extends QuantityProfile {
         UNIT_TOKENS.MILLIMETER,
         UNIT_TOKENS.CENTIMETER,
         UNIT_TOKENS.METER,
-        UNIT_TOKENS.INCH
+        UNIT_TOKENS.INCH,
+        UNIT_TOKENS.FOOT
       ]
     });
   }

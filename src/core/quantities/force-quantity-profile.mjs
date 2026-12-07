@@ -9,7 +9,8 @@ export class ForceQuantityProfile extends QuantityProfile {
       internalUnit: UNIT_TOKENS.NEWTON,
       supportedUnits: [
         UNIT_TOKENS.NEWTON,
-        UNIT_TOKENS.KILONEWTON
+        UNIT_TOKENS.KILONEWTON,
+        UNIT_TOKENS.POUND_FORCE
       ]
     });
   }

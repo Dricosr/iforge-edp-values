@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Imperial unit coverage**: `ft`, `ft^2`, `ft^3`, `lb`, `lbf`, `psi`, plus `mm^2`, `mL`, `g`, `day` and `week`.
+- **MEP quantity profiles**: `power`, `energy`, `flow`, `velocity`, `density`, `torque`, `frequency`, `voltage`, `current` and `resistance`, with internal SI units, presets and realistic samples.
+- **Versioned storage DTO**: `toStorageValue` / `fromStorageValue` with `schemaVersion` and `libraryVersion`, preserving internal and source values for round-trip storage.
+- **Arithmetic helpers**: `addValues`, `subtractValues`, `multiplyValues`, `divideValues`, `compareValues` and `aggregateValues` with quantity validation and unit conversion.
+- **Locale support**: `en-US` and `pt-BR` decimal input/display through `LOCALES`, `applyDecimalSeparator` and `normalizeDecimalInput`.
+- **Ratio fixed/percent support**: fixed input normalizes to percent and percent can be formatted back to fixed.
+- **Output configuration**: plain `output` objects now resolve through `OutputBuilder`, including preset ids and boolean labels. `length:diameter-ft`, `length:diameter-cm` and `length:imperial-foot` presets are available.
+
+### Fixed
+
+- `tryCreateValue` now returns a structured `ValueInputError` for invalid quantities/value types instead of leaking catalog `TypeError`s.
+- Ratio formatting no longer throws `Unit "percent" not found` when converting to `fixed`; fixed outputs omit the unit suffix.
+- README, specification and examples aligned with the actual API: `VALUE_TYPES.NUMBER`, supported units, internal resolution and edit precision.
+- Formula evaluation is limited to 256 characters and rejects unsafe/expensive functions (`import`, `createUnit`, `evaluate`, `range`, `matrix`, `zeros`, `ones`, etc.).
+
 ### Security
 
 - Updated devDependencies to eliminate 9 vulnerabilities (`vite` 8.0.10 -> 8.4.1, `vitest` and `@vitest/coverage-v8` 4.1.5 -> 4.1.12; overrides for `nanoid`, `postcss`, `serialize-javascript`, `source-map-js`, `terser`). `npm audit` now reports 0 vulnerabilities; all 533 tests pass.

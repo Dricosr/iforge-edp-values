@@ -10,7 +10,7 @@ Structured engineering values for AEC/industrial applications. Type-safe unit co
 
 ## Features
 
-- **12 engineering quantities**: length, area, volume, angle, temperature, mass, force, pressure, time, ratio, bool, and count
+- **21 engineering quantities**: length, area, volume, angle, temperature, mass, force, pressure, time, ratio, bool, count, power, energy, flow, velocity, density, torque, frequency, voltage, current, and resistance
 - **Automatic SI normalization**: every value converts to a stable internal unit (meters, radians, pascals…) regardless of input unit
 - **Precision gating**: display precision is automatically capped by the domain's internal resolution (e.g. millimeter values never show more than 1 decimal place)
 - **Fractional inch I/O**: full imperial support following ANSI/ASME Y14.5 - parse `"1 1/4"`, format `2.375 → "2 3/8"`, with four precision tiers (construction, precision, machining, fine)
@@ -45,7 +45,7 @@ console.log(formatDisplayValue(value));
 // "2.002 m"
 
 console.log(formatEditValue(value, { unit: "mm", precision: 4 }));
-// "2002.0"
+// "2002.000"
 
 // Validate user input
 const result = tryCreateValue({
@@ -96,24 +96,99 @@ console.log(preview.previews.display);
 // "7.200 m"
 ```
 
+### Storage DTO
+
+```js
+import { createValue, toStorageValue, fromStorageValue } from "@dricosr/iforge-edp-values";
+
+const original = createValue({
+  value: 10,
+  valueType: "number",
+  quantity: "length",
+  unit: "ft"
+});
+
+const storage = toStorageValue(original, { libraryVersion: "0.5.0" });
+// {
+//   schemaVersion: 1,
+//   libraryVersion: "0.5.0",
+//   valueType: "number",
+//   quantity: "length",
+//   internal: { value: 3.048, unit: "m" },
+//   source: { value: 10, unit: "ft" },
+//   formulaHasEmbeddedUnits: false
+// }
+
+const restored = fromStorageValue(storage, {
+  output: { id: "out", unit: "m", precision: 3 }
+});
+
+console.log(restored.internal);       // { value: 3.048, unit: "m" }
+console.log(restored.input.unit);     // "ft"
+console.log(restored.input.formatForDisplay()); // "3.048 m"
+```
+
+### Arithmetic and aggregation
+
+```js
+import { addValues, aggregateValues, compareValues } from "@dricosr/iforge-edp-values";
+
+const a = createValue({ value: 1, valueType: "number", quantity: "length", unit: "m" });
+const b = createValue({ value: 500, valueType: "number", quantity: "length", unit: "mm" });
+
+console.log(addValues(a, b).internal);        // { value: 1.5, unit: "m" }
+console.log(compareValues(a, b));             // 1
+console.log(aggregateValues([a, b], { operation: "average" }).internal.value); // 0.75
+```
+
+### Locale
+
+`en-US` uses `.` for decimal input and output. `pt-BR` accepts and displays a decimal comma;
+thousands separators are not accepted. The neutral storage representation always uses `.`.
+
+```js
+import { createValue, LOCALES, formatDisplayValue } from "@dricosr/iforge-edp-values";
+
+const value = createValue({
+  value: "10,5",
+  valueType: "number",
+  quantity: "length",
+  unit: "mm",
+  locale: LOCALES.PT_BR
+});
+
+console.log(formatDisplayValue(value, { unit: "m", precision: 2, locale: LOCALES.PT_BR }));
+// "0,01 m"
+```
+
 ## Supported quantities
 
 | Quantity | Internal unit | Example inputs |
 | --- | --- | --- |
 | `length` | `m` | `mm`, `cm`, `m`, `in`, `ft` |
-| `area` | `m^2` | `mm^2`, `cm^2`, `m^2` |
-| `volume` | `m^3` | `mm^3`, `cm^3`, `m^3` |
+| `area` | `m^2` | `mm^2`, `cm^2`, `m^2`, `in^2`, `ft^2` |
+| `volume` | `m^3` | `cm^3`, `m^3`, `in^3`, `ft^3`, `L`, `mL` |
 | `angle` | `rad` | `deg`, `rad` |
 | `temperature` | `degC` | `degC`, `degF`, `K` |
 | `mass` | `kg` | `g`, `kg`, `lb` |
 | `force` | `N` | `N`, `kN`, `lbf` |
-| `pressure` | `Pa` | `Pa`, `kPa`, `bar`, `psi` |
-| `time` | `s` | `s`, `min`, `h` |
-| `ratio` | - | dimensionless |
-| `bool` | - | `true` / `false` with configurable labels |
-| `count` | - | discrete integer counts (`un`) |
+| `pressure` | `Pa` | `Pa`, `kPa`, `MPa`, `bar`, `psi` |
+| `time` | `s` | `s`, `min`, `h`, `day`, `week` |
+| `ratio` | `percent` | `percent`, `fixed` |
+| `bool` | `bool` | `true` / `false` with configurable labels |
+| `count` | `un` | discrete integer counts (`un`) |
+| `power` | `W` | `W`, `kW` |
+| `energy` | `J` | `J`, `kJ`, `Wh`, `kWh` |
+| `flow` | `m^3/s` | `m^3/s`, `m^3/h`, `L/s` |
+| `velocity` | `m/s` | `m/s`, `km/h`, `ft/s` |
+| `density` | `kg/m^3` | `kg/m^3` |
+| `torque` | `N*m` | `N*m`, `kN*m` |
+| `frequency` | `Hz` | `Hz`, `kHz`, `MHz` |
+| `voltage` | `V` | `V`, `kV` |
+| `current` | `A` | `A`, `mA` |
+| `resistance` | `ohm` | `ohm`, `kohm` |
 
-Value types: `string`, `integer`, `float`, `boolean`.
+Value types: `string`, `number`, `boolean`.
 
 ## Documentation
 
@@ -136,6 +211,13 @@ Value types: `string`, `integer`, `float`, `boolean`.
 | `formatDisplayValue(value, options?)` | Human-readable string with unit and affixes |
 | `formatEditValue(value, options?)` | Plain number string for input fields, precision-capped |
 | `convertValue({ value, fromUnit, toUnit })` | Raw unit conversion via Math.js |
+| `toStorageValue(value, { libraryVersion })` | Versioned neutral storage DTO with internal and source values |
+| `fromStorageValue(storage, { output })` | Rebuild a structured value from a storage DTO |
+| `addValues(a, b)` / `subtractValues(a, b)` | Quantity-safe arithmetic with unit conversion |
+| `multiplyValues(value, scalar)` / `divideValues(value, scalar)` | Scalar arithmetic on normalized values |
+| `compareValues(a, b)` | Numeric comparison using normalized values |
+| `aggregateValues(values, { operation })` | `sum`, `min`, `max`, `average` over normalized values |
+| `LOCALES` / `applyDecimalSeparator` / `normalizeDecimalInput` | Locale-aware display and input for `en-US` and `pt-BR` |
 
 ### Configuration classes
 
@@ -157,7 +239,7 @@ Value types: `string`, `integer`, `float`, `boolean`.
 
 ### Advanced (specialist classes)
 
-For advanced composition, the package also exports: `ValueFactory`, `UnitConverter`, `InternalResolutionApplier`, `DisplayPrecisionService`, `DisplayPrecisionResolver`, `DisplayValueFormatter`, `EditValueFormatter`, `QuantityProfileRegistry`, and per-quantity profiles (`LengthQuantityProfile`, `AreaQuantityProfile`, …).
+For advanced composition, the package also exports: `ValueFactory`, `UnitConverter`, `InternalResolutionApplier`, `DisplayPrecisionService`, `DisplayPrecisionResolver`, `DisplayValueFormatter`, `EditValueFormatter`, `QuantityProfileRegistry`, `RatioQuantityProfile`, `MEP_QUANTITY_PROFILES`, `StorageValueService`, and `ArithmeticValueService`.
 
 ---
 
@@ -238,8 +320,10 @@ npm run test:coverage   # with coverage report
 ## Design principles
 
 - Calculations always use `internal.value` (SI); user input is preserved but never used for computation
-- Unit preference belongs to the UI or project config - not stored in the value
+- Unit preference belongs to the UI or project config - not stored in the value; output configuration is rebuilt with `buildOutput()`
 - Display precision is always capped by the quantity's internal resolution
+- Storage DTOs carry `schemaVersion` and `libraryVersion`; source values are preserved for audit
+- `tryCreateValue` returns structured errors for invalid input instead of throwing catalog `TypeError`s
 - Small specialist classes with single responsibilities; shared constants in dedicated catalogs
 - Quantity-specific behavior lives in specialist profiles, not generic conditionals
 

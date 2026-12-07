@@ -577,6 +577,26 @@ export const LENGTH_SAMPLES = Object.freeze({
     recommendedOutputPresetIds: ["length:diameter-inch", "length:diameter-fractional-inch", "length:diameter-mm"]
   }),
 
+  // -- ft --
+  "length:diameter-ft": createSample({
+    id: "length:diameter-ft",
+    quantity: QUANTITY_TYPES.LENGTH,
+    valueType: VALUE_TYPES.NUMBER,
+    name: "Large Vessel Diameter (ft)",
+    description: "Large storage vessel diameter in feet for imperial coordination and vendor schedules.",
+    input: { value: 12, unit: UNIT_TOKENS.FOOT },
+    recommendedOutputPresetIds: ["length:diameter-ft", "length:diameter-meter", "length:diameter-inch"]
+  }),
+  "length:structural-bay-ft": createSample({
+    id: "length:structural-bay-ft",
+    quantity: QUANTITY_TYPES.LENGTH,
+    valueType: VALUE_TYPES.NUMBER,
+    name: "Structural Bay (ft)",
+    description: "Typical structural bay width in feet for imperial framing layouts.",
+    input: { value: 30, unit: UNIT_TOKENS.FOOT },
+    recommendedOutputPresetIds: ["length:imperial-foot", "length:annotation-meter", "length:detail-inch"]
+  }),
+
   // -- integer value type --
   "length:stud-count-integer": createSample({
     id: "length:stud-count-integer",

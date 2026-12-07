@@ -1,6 +1,7 @@
 import { DOMAIN } from "../constants/domain-catalog.mjs";
 import { unitSymbolCatalog } from "../constants/unit-symbols.mjs";
 import { baseNumericValueFormatter } from "./formatters/base-numeric-value-formatter.mjs";
+import { applyDecimalSeparator } from "../constants/locale-catalog.mjs";
 
 export class DisplayValueFormatter {
   constructor(numericFormatter = baseNumericValueFormatter, symbolCatalog = unitSymbolCatalog) {
@@ -18,7 +19,10 @@ export class DisplayValueFormatter {
     }
 
     const displayUnit = options.unit ?? ogValue.internal.unit;
-    const text = this.numericFormatter.formatNumber(ogValue, displayUnit, options.precision);
+    const text = applyDecimalSeparator(
+      this.numericFormatter.formatNumber(ogValue, displayUnit, options.precision),
+      options.locale
+    );
     const prefix = options.prefix ?? "";
     const suffix = this.resolveSuffix(displayUnit, options);
 
@@ -34,7 +38,8 @@ export class DisplayValueFormatter {
       return "";
     }
 
-    return `${DOMAIN.SPACE}${this.symbolCatalog.get(unitName) ?? unitName}`;
+    const symbol = this.symbolCatalog.get(unitName) ?? unitName;
+    return symbol ? `${DOMAIN.SPACE}${symbol}` : "";
   }
 }
 

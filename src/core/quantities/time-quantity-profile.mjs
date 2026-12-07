@@ -10,7 +10,9 @@ export class TimeQuantityProfile extends QuantityProfile {
       supportedUnits: [
         UNIT_TOKENS.SECOND,
         UNIT_TOKENS.MINUTE,
-        UNIT_TOKENS.HOUR
+        UNIT_TOKENS.HOUR,
+        UNIT_TOKENS.DAY,
+        UNIT_TOKENS.WEEK
       ]
     });
   }

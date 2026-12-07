@@ -8,6 +8,7 @@ export { INTERNAL_RESOLUTION, internalResolutionCatalog, InternalResolutionCatal
 export { INTERNAL_UNITS, internalUnitCatalog, InternalUnitCatalog } from "./constants/internal-units.mjs";
 export { UNIT_SYMBOLS, unitSymbolCatalog, UnitSymbolCatalog } from "./constants/unit-symbols.mjs";
 export { UNIT_TOKENS, unitTokenCatalog, UnitTokenCatalog } from "./constants/unit-token-catalog.mjs";
+export { LOCALES, localeCatalog, LocaleCatalog, getDecimalSeparator, applyDecimalSeparator, normalizeDecimalInput } from "./constants/locale-catalog.mjs";
 export { VALUE_TYPES, valueTypeCatalog, ValueTypeCatalog } from "./constants/value-types.mjs";
 export { BOOLEAN_LABEL_PRESETS, booleanLabelCatalog, BooleanLabelCatalog } from "./constants/boolean-label-catalog.mjs";
 export {
@@ -35,6 +36,8 @@ export { formatEditValue, EditValueFormatter, editValueFormatter } from "./core/
 export { getMaxDisplayPrecision, DisplayPrecisionService, displayPrecisionService } from "./core/get-max-display-precision.mjs";
 export { createValuePreview, ValuePreviewService, valuePreviewService } from "./core/services/create-value-preview.mjs";
 export { buildOutput, OutputBuilder, outputBuilder } from "./core/services/output-builder.mjs";
+export { STORAGE_SCHEMA_VERSION, toStorageValue, fromStorageValue, StorageValueService, storageValueService } from "./core/services/storage-value.mjs";
+export { addValues, subtractValues, multiplyValues, divideValues, compareValues, aggregateValues, ArithmeticValueService, arithmeticValueService } from "./core/services/arithmetic-values.mjs";
 
 // ─── Models ─────────────────────────────────────────────────────────
 export { CustomOutputAffix } from "./core/models/custom-output-affix.mjs";
@@ -62,6 +65,8 @@ export { MassQuantityProfile } from "./core/quantities/mass-quantity-profile.mjs
 export { ForceQuantityProfile } from "./core/quantities/force-quantity-profile.mjs";
 export { PressureQuantityProfile } from "./core/quantities/pressure-quantity-profile.mjs";
 export { TimeQuantityProfile } from "./core/quantities/time-quantity-profile.mjs";
+export { RatioQuantityProfile } from "./core/quantities/ratio-quantity-profile.mjs";
+export { MEP_QUANTITY_PROFILES } from "./core/quantities/mep-quantity-profiles.mjs";
 
 // ─── Services ───────────────────────────────────────────────────────
 export { resolveDisplayPrecision, DisplayPrecisionResolver, displayPrecisionResolver } from "./core/resolve-display-precision.mjs";

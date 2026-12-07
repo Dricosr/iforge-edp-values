@@ -1,4 +1,5 @@
 import { baseNumericValueFormatter } from "./formatters/base-numeric-value-formatter.mjs";
+import { applyDecimalSeparator } from "../constants/locale-catalog.mjs";
 
 export class EditValueFormatter {
   constructor(numericFormatter = baseNumericValueFormatter) {
@@ -15,7 +16,8 @@ export class EditValueFormatter {
     }
 
     const editUnit = options.unit ?? ogValue.internal.unit;
-    return this.numericFormatter.formatNumber(ogValue, editUnit, options.precision);
+    const text = this.numericFormatter.formatNumber(ogValue, editUnit, options.precision);
+    return applyDecimalSeparator(text, options.locale);
   }
 }
 

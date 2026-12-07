@@ -10,7 +10,9 @@ export class AreaQuantityProfile extends QuantityProfile {
       supportedUnits: [
         UNIT_TOKENS.SQUARE_CENTIMETER,
         UNIT_TOKENS.SQUARE_METER,
-        UNIT_TOKENS.SQUARE_INCH
+        UNIT_TOKENS.SQUARE_INCH,
+        UNIT_TOKENS.SQUARE_MILLIMETER,
+        UNIT_TOKENS.SQUARE_FOOT
       ]
     });
   }

@@ -143,8 +143,7 @@ Fórmulas se aplicam apenas a tipos de valor numéricos:
 
 | Tipo de valor | Aceita fórmula |
 | ------------- | -------------- |
-| `float`       | sim            |
-| `integer`     | sim - resultado deve ser número inteiro |
+| `number`      | sim            |
 | `string`      | não            |
 | `boolean`     | não            |
 
@@ -213,6 +212,12 @@ Todos os ângulos são em **radianos**.
 
 ---
 
+## Limites de avaliação
+
+- Comprimento máximo da fórmula: **256 caracteres**.
+- As seguintes funções são rejeitadas por segurança e controle de recursos: `import`, `createUnit`, `evaluate`, `parse`, `simplify`, `derivative`, `resolve`, `range`, `matrix`, `zeros`, `ones`.
+- Fórmulas acima do limite ou com funções proibidas lançam `Error: Formula expression exceeds ...` ou `Error: Formula contains a function that is not allowed.`
+
 ## Limitações conhecidas
 
 - **Adição de temperaturas**: o mathjs não suporta a soma de duas temperaturas absolutas. `=20 degC + 5 degC` não é válido. Use fórmulas simples para aritmética de temperatura: `=20 + 5` com unidade de parâmetro `degC`.
@@ -245,7 +250,7 @@ import { createValue } from "@dricosr/iforge-edp-values";
 // Fórmula simples: hipotenusa pelo teorema de Pitágoras
 const hipotenusa = createValue({
   value: "=sqrt(3^2 + 4^2)",
-  valueType: "float",
+  valueType: "number",
   quantity: "length",
   unit: "m"
 });
@@ -254,7 +259,7 @@ const hipotenusa = createValue({
 // Fórmula com unidades embutidas: soma de comprimentos
 const viga = createValue({
   value: "=4 m + 200 cm",
-  valueType: "float",
+  valueType: "number",
   quantity: "length",
   unit: "m"
 });
@@ -263,7 +268,7 @@ const viga = createValue({
 // Número com unidade embutida: usuário digitou mm inline
 const laje = createValue({
   value: "4000mm",
-  valueType: "float",
+  valueType: "number",
   quantity: "length",
   unit: "m"   // unidade do parâmetro - sobrescrita pelo mm inline
 });
@@ -272,7 +277,7 @@ const laje = createValue({
 // Fórmula de tempo
 const duracao = createValue({
   value: "=1 h + 30 min",
-  valueType: "float",
+  valueType: "number",
   quantity: "time",
   unit: "h"
 });

@@ -27,9 +27,11 @@ export class OutputBuilder {
       suffix: configuration.suffix ?? preset?.suffix ?? "",
       suffixMode: configuration.suffixMode ?? preset?.suffixMode ?? OUTPUT_SUFFIX_MODES.CODE,
       booleanLabelKey: preset?.booleanLabelKey ?? null,
+      booleanLabels: configuration.booleanLabels ?? preset?.booleanLabels ?? null,
       outputType: preset?.outputType ?? null,
       maxDenominator: preset?.maxDenominator ?? null,
-      separator: preset?.separator ?? null
+      separator: preset?.separator ?? null,
+      locale: configuration.locale ?? preset?.locale ?? null
     });
   }
 
@@ -51,9 +53,8 @@ export class OutputBuilder {
       });
     }
 
-    const booleanLabels = resolved.booleanLabelKey
-      ? BOOLEAN_LABEL_PRESETS[resolved.booleanLabelKey]
-      : null;
+    const booleanLabels = resolved.booleanLabels
+      ?? (resolved.booleanLabelKey ? BOOLEAN_LABEL_PRESETS[resolved.booleanLabelKey] : null);
 
     return Object.freeze({
       config: resolved,
@@ -64,7 +65,8 @@ export class OutputBuilder {
         prefix: resolved.prefix,
         suffix: this.createSuffixAffix(resolved),
         showUnit: resolved.showUnit,
-        booleanLabels
+        booleanLabels,
+        locale: resolved.locale
       })
     });
   }

@@ -89,6 +89,42 @@ export const LENGTH_PRESETS = Object.freeze({
     suffix: "",
     suffixMode: OUTPUT_SUFFIX_MODES.CODE
   }),
+  "length:diameter-cm": createPreset({
+    id: "length:diameter-cm",
+    quantity: QUANTITY_TYPES.LENGTH,
+    name: "Diameter (cm)",
+    description: "Diameter annotation in centimeters with ⌀ prefix for equipment and detail schedules.",
+    unit: UNIT_TOKENS.CENTIMETER,
+    precision: 2,
+    showUnit: true,
+    prefix: "⌀ ",
+    suffix: "",
+    suffixMode: OUTPUT_SUFFIX_MODES.CODE
+  }),
+  "length:diameter-ft": createPreset({
+    id: "length:diameter-ft",
+    quantity: QUANTITY_TYPES.LENGTH,
+    name: "Diameter (ft)",
+    description: "Diameter annotation in feet with ⌀ prefix for imperial structural and site callouts.",
+    unit: UNIT_TOKENS.FOOT,
+    precision: 3,
+    showUnit: true,
+    prefix: "⌀ ",
+    suffix: "",
+    suffixMode: OUTPUT_SUFFIX_MODES.CODE
+  }),
+  "length:imperial-foot": createPreset({
+    id: "length:imperial-foot",
+    quantity: QUANTITY_TYPES.LENGTH,
+    name: "Imperial Length (ft)",
+    description: "Foot output for imperial coordination, site layouts and structural dimensions.",
+    unit: UNIT_TOKENS.FOOT,
+    precision: 3,
+    showUnit: true,
+    prefix: "",
+    suffix: "",
+    suffixMode: OUTPUT_SUFFIX_MODES.CODE
+  }),
   "length:fractional-inch-construction": createPreset({
     id: "length:fractional-inch-construction",
     quantity: QUANTITY_TYPES.LENGTH,

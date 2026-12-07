@@ -18,6 +18,7 @@ import { TIME_SAMPLES } from "./time-samples.mjs";
 import { RATIO_SAMPLES } from "./ratio-samples.mjs";
 import { BOOL_SAMPLES } from "./bool-samples.mjs";
 import { COUNT_SAMPLES } from "./count-samples.mjs";
+import { MEP_SAMPLES } from "./mep-samples.mjs";
 
 const PARAMETER_SAMPLE_ENTRIES = Object.freeze({
   ...LENGTH_SAMPLES,
@@ -31,7 +32,8 @@ const PARAMETER_SAMPLE_ENTRIES = Object.freeze({
   ...TIME_SAMPLES,
   ...RATIO_SAMPLES,
   ...BOOL_SAMPLES,
-  ...COUNT_SAMPLES
+  ...COUNT_SAMPLES,
+  ...MEP_SAMPLES
 });
 
 export class ParameterSampleCatalog extends ReadOnlyCatalog {

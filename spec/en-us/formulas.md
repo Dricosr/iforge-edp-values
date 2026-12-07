@@ -143,8 +143,7 @@ Formulas apply to numeric value types only:
 
 | Value type | Accepts formula |
 | ---------- | --------------- |
-| `float`    | yes             |
-| `integer`  | yes - result must be a whole number |
+| `number`   | yes             |
 | `string`   | no              |
 | `boolean`  | no              |
 
@@ -213,6 +212,12 @@ All angles are in **radians**.
 
 ---
 
+## Evaluation limits
+
+- Maximum formula length: **256 characters**.
+- The following functions are rejected for safety and resource control: `import`, `createUnit`, `evaluate`, `parse`, `simplify`, `derivative`, `resolve`, `range`, `matrix`, `zeros`, `ones`.
+- A formula that exceeds the limit or uses a forbidden function throws `Error: Formula expression exceeds ...` or `Error: Formula contains a function that is not allowed.`
+
 ## Known limitations
 
 - **Temperature addition**: mathjs does not support adding two absolute temperatures. `=20 degC + 5 degC` is not valid. Use plain formulas for temperature arithmetic: `=20 + 5` with parameter unit `degC`.
@@ -245,7 +250,7 @@ import { createValue } from "@dricosr/iforge-edp-values";
 // Plain formula: Pythagorean hypotenuse
 const hypotenuse = createValue({
   value: "=sqrt(3^2 + 4^2)",
-  valueType: "float",
+  valueType: "number",
   quantity: "length",
   unit: "m"
 });
@@ -254,7 +259,7 @@ const hypotenuse = createValue({
 // Embedded unit formula: length addition
 const beam = createValue({
   value: "=4 m + 200 cm",
-  valueType: "float",
+  valueType: "number",
   quantity: "length",
   unit: "m"
 });
@@ -263,7 +268,7 @@ const beam = createValue({
 // Unit-embedded number: user typed mm inline
 const slab = createValue({
   value: "4000mm",
-  valueType: "float",
+  valueType: "number",
   quantity: "length",
   unit: "m"   // parameter unit - overridden by inline mm
 });
@@ -272,7 +277,7 @@ const slab = createValue({
 // Time formula
 const duration = createValue({
   value: "=1 h + 30 min",
-  valueType: "float",
+  valueType: "number",
   quantity: "time",
   unit: "h"
 });

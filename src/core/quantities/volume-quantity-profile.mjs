@@ -11,7 +11,9 @@ export class VolumeQuantityProfile extends QuantityProfile {
         UNIT_TOKENS.CUBIC_CENTIMETER,
         UNIT_TOKENS.CUBIC_METER,
         UNIT_TOKENS.CUBIC_INCH,
-        UNIT_TOKENS.LITER
+        UNIT_TOKENS.LITER,
+        UNIT_TOKENS.MILLILITER,
+        UNIT_TOKENS.CUBIC_FOOT
       ]
     });
   }

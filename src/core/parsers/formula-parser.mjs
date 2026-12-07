@@ -1,6 +1,20 @@
 import { evaluate, typeOf, unit as mathjsUnit } from "../mathjs-api.mjs";
+import { BASE_VALUES } from "../../constants/base-value-catalog.mjs";
 
 const FORMULA_PREFIX = "=";
+const FORBIDDEN_FUNCTION_PATTERN = new RegExp(
+  `\\b(?:${BASE_VALUES.FORMULA_FORBIDDEN_FUNCTION_NAMES.join("|")})\\s*\\(`,
+  "u"
+);
+
+const assertSafeExpression = (text) => {
+  if (text.length > BASE_VALUES.MAX_FORMULA_LENGTH) {
+    throw new Error(`Formula expression exceeds ${BASE_VALUES.MAX_FORMULA_LENGTH} characters.`);
+  }
+  if (FORBIDDEN_FUNCTION_PATTERN.test(text)) {
+    throw new Error("Formula contains a function that is not allowed.");
+  }
+};
 
 // mathjs `min` is a function - replace standalone `min` unit tokens before evaluating
 const MIN_UNIT_RE = /\bmin\b(?!\s*\()/g;
@@ -17,6 +31,7 @@ export class FormulaParser {
    * Throws for formulas that evaluate to a mathjs Unit (use parseWithUnit for those).
    */
   parse(text) {
+    assertSafeExpression(text);
     const withoutPrefix = text.slice(FORMULA_PREFIX.length).trim();
 
     if (withoutPrefix === "") {
@@ -46,6 +61,7 @@ export class FormulaParser {
    * - hasEmbeddedUnits: true when the expression resolved to a mathjs Unit
    */
   parseWithUnit(text) {
+    assertSafeExpression(text);
     const withoutPrefix = text.slice(FORMULA_PREFIX.length).trim();
 
     if (withoutPrefix === "") {

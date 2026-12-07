@@ -7,10 +7,12 @@ import { ForceQuantityProfile } from "./force-quantity-profile.mjs";
 import { LengthQuantityProfile } from "./length-quantity-profile.mjs";
 import { MassQuantityProfile } from "./mass-quantity-profile.mjs";
 import { PressureQuantityProfile } from "./pressure-quantity-profile.mjs";
+import { RatioQuantityProfile } from "./ratio-quantity-profile.mjs";
 import { SimpleQuantityProfile } from "./simple-quantity-profile.mjs";
 import { TemperatureQuantityProfile } from "./temperature-quantity-profile.mjs";
 import { TimeQuantityProfile } from "./time-quantity-profile.mjs";
 import { VolumeQuantityProfile } from "./volume-quantity-profile.mjs";
+import { MEP_QUANTITY_PROFILES } from "./mep-quantity-profiles.mjs";
 
 const quantityProfiles = Object.freeze({
   [QUANTITY_TYPES.BOOL]: new SimpleQuantityProfile({
@@ -30,10 +32,8 @@ const quantityProfiles = Object.freeze({
   [QUANTITY_TYPES.FORCE]: new ForceQuantityProfile(),
   [QUANTITY_TYPES.PRESSURE]: new PressureQuantityProfile(),
   [QUANTITY_TYPES.TIME]: new TimeQuantityProfile(),
-  [QUANTITY_TYPES.RATIO]: new SimpleQuantityProfile({
-    quantityType: QUANTITY_TYPES.RATIO,
-    supportedUnits: [UNIT_TOKENS.PERCENT]
-  })
+  [QUANTITY_TYPES.RATIO]: new RatioQuantityProfile(),
+  ...MEP_QUANTITY_PROFILES
 });
 
 export class QuantityProfileRegistry extends ReadOnlyCatalog {

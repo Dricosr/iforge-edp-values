@@ -11,7 +11,8 @@ export class PressureQuantityProfile extends QuantityProfile {
         UNIT_TOKENS.PASCAL,
         UNIT_TOKENS.KILOPASCAL,
         UNIT_TOKENS.MEGAPASCAL,
-        UNIT_TOKENS.BAR
+        UNIT_TOKENS.BAR,
+        UNIT_TOKENS.PSI
       ]
     });
   }

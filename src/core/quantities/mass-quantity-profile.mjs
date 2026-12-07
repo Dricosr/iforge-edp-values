@@ -7,7 +7,7 @@ export class MassQuantityProfile extends QuantityProfile {
     super({
       quantityType: QUANTITY_TYPES.MASS,
       internalUnit: UNIT_TOKENS.KILOGRAM,
-      supportedUnits: [UNIT_TOKENS.KILOGRAM]
+      supportedUnits: [UNIT_TOKENS.KILOGRAM, UNIT_TOKENS.GRAM, UNIT_TOKENS.POUND]
     });
   }
 }
