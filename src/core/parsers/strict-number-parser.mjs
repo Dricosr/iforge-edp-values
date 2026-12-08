@@ -1,7 +1,7 @@
 import { DOMAIN } from "../../constants/domain-catalog.mjs";
 import { LOCALES, normalizeDecimalInput } from "../../constants/locale-catalog.mjs";
 
-const STRICT_NUMBER_PATTERN = /^-?\d+(?:[.,]\d+)?$/u;
+const STRICT_NUMBER_PATTERN = /^-?\d+(?:[.,]\d+)?(?:[eE][+-]?\d+)?$/u;
 
 export class StrictNumberParser {
   parse(text, { locale = LOCALES.EN_US } = {}) {

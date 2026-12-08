@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Numeric and inline-unit parsers accept scientific notation (`4.3856118736584905e-14`, `1.25E+3 mm`) used by real Navisworks properties.
 - `tryCreateValue` now returns a structured `ValueInputError` for invalid quantities/value types instead of leaking catalog `TypeError`s.
 - Ratio formatting no longer throws `Unit "percent" not found` when converting to `fixed`; fixed outputs omit the unit suffix.
 - README, specification and examples aligned with the actual API: `VALUE_TYPES.NUMBER`, supported units, internal resolution and edit precision.

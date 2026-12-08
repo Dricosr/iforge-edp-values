@@ -3,7 +3,7 @@ import { LOCALES, normalizeDecimalInput } from "../../constants/locale-catalog.m
 
 // Matches a number (with optional decimal) followed by optional whitespace and a unit token.
 // Examples: "2m", "4000mm", "2.5 m^2", "100 degC", "-5 degF", "2,5 m"
-const NUMERIC_WITH_UNIT = /^(-?\d+(?:[.,]\d+)?)\s*(\S.*)$/u;
+const NUMERIC_WITH_UNIT = /^(-?\d+(?:[.,]\d+)?(?:[eE][+-]?\d+)?)\s*(\S.*)$/u;
 
 export class UnitInputParser {
   canParse(text) {
