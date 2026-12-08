@@ -8,6 +8,7 @@ describe("extended unit coverage", () => {
     { quantity: "volume", value: 1000, unit: "ft^3", expected: 28.316846592 },
     { quantity: "area", value: 1000000, unit: "mm^2", expected: 1 },
     { quantity: "volume", value: 1000, unit: "mL", expected: 0.001 },
+    { quantity: "volume", value: 1000000000, unit: "mm^3", expected: 1 },
     { quantity: "mass", value: 1000, unit: "g", expected: 1 },
     { quantity: "mass", value: 10, unit: "lb", expected: 4.5359237 },
     { quantity: "force", value: 2, unit: "lbf", expected: 8.896443230521 },

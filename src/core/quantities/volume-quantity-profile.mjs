@@ -9,6 +9,7 @@ export class VolumeQuantityProfile extends QuantityProfile {
       internalUnit: UNIT_TOKENS.CUBIC_METER,
       supportedUnits: [
         UNIT_TOKENS.CUBIC_CENTIMETER,
+        UNIT_TOKENS.CUBIC_MILLIMETER,
         UNIT_TOKENS.CUBIC_METER,
         UNIT_TOKENS.CUBIC_INCH,
         UNIT_TOKENS.LITER,

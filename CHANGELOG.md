@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Imperial unit coverage**: `ft`, `ft^2`, `ft^3`, `lb`, `lbf`, `psi`, plus `mm^2`, `mL`, `g`, `day` and `week`.
+- **Imperial unit coverage**: `ft`, `ft^2`, `ft^3`, `lb`, `lbf`, `psi`, plus `mm^2`, `mm^3`, `mL`, `g`, `day` and `week`.
 - **MEP quantity profiles**: `power`, `energy`, `flow`, `velocity`, `density`, `torque`, `frequency`, `voltage`, `current` and `resistance`, with internal SI units, presets and realistic samples.
 - **Versioned storage DTO**: `toStorageValue` / `fromStorageValue` with `schemaVersion` and `libraryVersion`, preserving internal and source values for round-trip storage.
 - **Arithmetic helpers**: `addValues`, `subtractValues`, `multiplyValues`, `divideValues`, `compareValues` and `aggregateValues` with quantity validation and unit conversion.

@@ -9,6 +9,7 @@ const UNIT_TOKEN_ENTRIES = Object.freeze({
   SQUARE_METER: "m^2",
   SQUARE_INCH: "in^2",
   CUBIC_CENTIMETER: "cm^3",
+  CUBIC_MILLIMETER: "mm^3",
   CUBIC_METER: "m^3",
   CUBIC_INCH: "in^3",
   LITER: "L",
