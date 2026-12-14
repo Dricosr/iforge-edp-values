@@ -39,5 +39,17 @@ export const FORCE_PRESETS = Object.freeze({
     prefix: "",
     suffix: "",
     suffixMode: OUTPUT_SUFFIX_MODES.CODE
+  }),
+  "force:schedule-pound-force": createPreset({
+    id: "force:schedule-pound-force",
+    quantity: QUANTITY_TYPES.FORCE,
+    name: "Force Schedule (lbf)",
+    description: "Pound-force output for imperial equipment, supports and load schedules.",
+    unit: UNIT_TOKENS.POUND_FORCE,
+    precision: 2,
+    showUnit: true,
+    prefix: "",
+    suffix: "",
+    suffixMode: OUTPUT_SUFFIX_MODES.CODE
   })
 });

@@ -21,7 +21,7 @@ export const MEP_SAMPLES = Object.freeze({
     name: "Chilled Water Pump Power",
     description: "Small chilled water pump motor rating in watts.",
     input: { value: 550, unit: UNIT_TOKENS.WATT },
-    recommendedOutputPresetIds: ["power:kilowatt"]
+    recommendedOutputPresetIds: ["power:watt", "power:kilowatt"]
   }),
   "energy:ahu-daily": createSample({
     id: "energy:ahu-daily",
@@ -48,7 +48,7 @@ export const MEP_SAMPLES = Object.freeze({
     name: "Supply Airflow",
     description: "Supply airflow rate in cubic meters per second for an air handling unit.",
     input: { value: 2.4, unit: UNIT_TOKENS.CUBIC_METER_PER_SECOND },
-    recommendedOutputPresetIds: ["flow:cubic-meter-per-second"]
+    recommendedOutputPresetIds: ["flow:cubic-meter-per-second", "flow:cubic-meter-per-hour"]
   }),
   "velocity:duct-air": createSample({
     id: "velocity:duct-air",
@@ -57,7 +57,7 @@ export const MEP_SAMPLES = Object.freeze({
     name: "Duct Air Velocity",
     description: "Typical supply duct air velocity in meters per second.",
     input: { value: 4.5, unit: UNIT_TOKENS.METER_PER_SECOND },
-    recommendedOutputPresetIds: ["velocity:kilometer-per-hour"]
+    recommendedOutputPresetIds: ["velocity:meter-per-second", "velocity:kilometer-per-hour", "velocity:foot-per-second"]
   }),
   "density:chilled-water": createSample({
     id: "density:chilled-water",
@@ -75,7 +75,7 @@ export const MEP_SAMPLES = Object.freeze({
     name: "Fan Shaft Torque",
     description: "Fan shaft design torque for equipment selection.",
     input: { value: 0.12, unit: UNIT_TOKENS.KILONEWTON_METER },
-    recommendedOutputPresetIds: ["torque:kilonewton-meter"]
+    recommendedOutputPresetIds: ["torque:newton-meter", "torque:kilonewton-meter"]
   }),
   "frequency:controller-clock": createSample({
     id: "frequency:controller-clock",

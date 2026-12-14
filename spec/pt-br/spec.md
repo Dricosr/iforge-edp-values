@@ -985,7 +985,7 @@ O MVP original foi entregue. Todos os itens abaixo estão implementados.
 - Modelo `Output` com affixes tipados (`CustomOutputAffix`, `UnitCodeOutputAffix`, `UnitSymbolOutputAffix`, `EmptyOutputAffix`)
 - Serviço `buildOutput` para construir outputs a partir de definições de preset
 - Serviço `createValuePreview` para UIs de inspetor e playground
-- `OUTPUT_PRESETS` - catálogo de presets BIM/AEC
+- `OUTPUT_PRESETS` - catálogo de presets BIM/AEC com pelo menos uma opção por unidade suportada; velocidade inclui `m/s`, `km/h` e `ft/s`
 - `PARAMETER_SAMPLES` - catálogo de amostras de parâmetros de engenharia
 - `QUANTITY_PROFILES` / classes de perfil de grandeza especialistas
 - Parsers `parseNumber` e `parseBoolean` expostos para reuso

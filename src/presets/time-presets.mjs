@@ -39,5 +39,41 @@ export const TIME_PRESETS = Object.freeze({
     prefix: "",
     suffix: "",
     suffixMode: OUTPUT_SUFFIX_MODES.CODE
+  }),
+  "time:detail-second": createPreset({
+    id: "time:detail-second",
+    quantity: QUANTITY_TYPES.TIME,
+    name: "Detailed Duration (s)",
+    description: "Second output for response times, control loops and short process intervals.",
+    unit: UNIT_TOKENS.SECOND,
+    precision: 1,
+    showUnit: true,
+    prefix: "",
+    suffix: "",
+    suffixMode: OUTPUT_SUFFIX_MODES.CODE
+  }),
+  "time:schedule-day": createPreset({
+    id: "time:schedule-day",
+    quantity: QUANTITY_TYPES.TIME,
+    name: "Duration (day)",
+    description: "Day output for schedules, curing, installation windows and operations.",
+    unit: UNIT_TOKENS.DAY,
+    precision: 2,
+    showUnit: true,
+    prefix: "",
+    suffix: "",
+    suffixMode: OUTPUT_SUFFIX_MODES.CODE
+  }),
+  "time:schedule-week": createPreset({
+    id: "time:schedule-week",
+    quantity: QUANTITY_TYPES.TIME,
+    name: "Duration (week)",
+    description: "Week output for long-duration schedules, curing and project planning.",
+    unit: UNIT_TOKENS.WEEK,
+    precision: 2,
+    showUnit: true,
+    prefix: "",
+    suffix: "",
+    suffixMode: OUTPUT_SUFFIX_MODES.CODE
   })
 });

@@ -51,5 +51,29 @@ export const AREA_PRESETS = Object.freeze({
     prefix: "",
     suffix: "",
     suffixMode: OUTPUT_SUFFIX_MODES.SYMBOL
+  }),
+  "area:detail-square-millimeter": createPreset({
+    id: "area:detail-square-millimeter",
+    quantity: QUANTITY_TYPES.AREA,
+    name: "Detailed Area (mm2)",
+    description: "Square-millimeter output for small parts, openings and fabrication details.",
+    unit: UNIT_TOKENS.SQUARE_MILLIMETER,
+    precision: 0,
+    showUnit: true,
+    prefix: "",
+    suffix: "",
+    suffixMode: OUTPUT_SUFFIX_MODES.SYMBOL
+  }),
+  "area:schedule-square-foot": createPreset({
+    id: "area:schedule-square-foot",
+    quantity: QUANTITY_TYPES.AREA,
+    name: "Area Schedule (ft2)",
+    description: "Square-foot output for room schedules and imperial takeoffs.",
+    unit: UNIT_TOKENS.SQUARE_FOOT,
+    precision: 2,
+    showUnit: true,
+    prefix: "",
+    suffix: "",
+    suffixMode: OUTPUT_SUFFIX_MODES.SYMBOL
   })
 });

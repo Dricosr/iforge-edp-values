@@ -39,5 +39,29 @@ export const MASS_PRESETS = Object.freeze({
     prefix: "",
     suffix: "",
     suffixMode: OUTPUT_SUFFIX_MODES.CODE
+  }),
+  "mass:detail-gram": createPreset({
+    id: "mass:detail-gram",
+    quantity: QUANTITY_TYPES.MASS,
+    name: "Detailed Mass (g)",
+    description: "Gram output for small components, materials and laboratory quantities.",
+    unit: UNIT_TOKENS.GRAM,
+    precision: 1,
+    showUnit: true,
+    prefix: "",
+    suffix: "",
+    suffixMode: OUTPUT_SUFFIX_MODES.CODE
+  }),
+  "mass:schedule-pound": createPreset({
+    id: "mass:schedule-pound",
+    quantity: QUANTITY_TYPES.MASS,
+    name: "Mass Schedule (lb)",
+    description: "Pound output for equipment, assemblies and imperial logistics schedules.",
+    unit: UNIT_TOKENS.POUND,
+    precision: 2,
+    showUnit: true,
+    prefix: "",
+    suffix: "",
+    suffixMode: OUTPUT_SUFFIX_MODES.CODE
   })
 });

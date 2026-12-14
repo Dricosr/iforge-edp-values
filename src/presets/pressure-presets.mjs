@@ -51,5 +51,17 @@ export const PRESSURE_PRESETS = Object.freeze({
     prefix: "",
     suffix: "",
     suffixMode: OUTPUT_SUFFIX_MODES.CODE
+  }),
+  "pressure:schedule-psi": createPreset({
+    id: "pressure:schedule-psi",
+    quantity: QUANTITY_TYPES.PRESSURE,
+    name: "Pressure Schedule (psi)",
+    description: "Pounds per square inch for imperial piping, vessels and equipment schedules.",
+    unit: UNIT_TOKENS.PSI,
+    precision: 2,
+    showUnit: true,
+    prefix: "",
+    suffix: "",
+    suffixMode: OUTPUT_SUFFIX_MODES.CODE
   })
 });

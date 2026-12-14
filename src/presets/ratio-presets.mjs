@@ -39,5 +39,17 @@ export const RATIO_PRESETS = Object.freeze({
     prefix: "",
     suffix: "",
     suffixMode: OUTPUT_SUFFIX_MODES.SYMBOL
+  }),
+  "ratio:fixed-decimal": createPreset({
+    id: "ratio:fixed-decimal",
+    quantity: QUANTITY_TYPES.RATIO,
+    name: "Ratio (fixed)",
+    description: "Unitless fixed-decimal output for ratios, fractions and coefficients.",
+    unit: UNIT_TOKENS.FIXED_NOTATION,
+    precision: 3,
+    showUnit: false,
+    prefix: "",
+    suffix: "",
+    suffixMode: OUTPUT_SUFFIX_MODES.CODE
   })
 });

@@ -63,5 +63,41 @@ export const VOLUME_PRESETS = Object.freeze({
     prefix: "",
     suffix: "",
     suffixMode: OUTPUT_SUFFIX_MODES.SYMBOL
+  }),
+  "volume:detail-cubic-millimeter": createPreset({
+    id: "volume:detail-cubic-millimeter",
+    quantity: QUANTITY_TYPES.VOLUME,
+    name: "Detailed Volume (mm3)",
+    description: "Cubic-millimeter output for small components and precision fabrication.",
+    unit: UNIT_TOKENS.CUBIC_MILLIMETER,
+    precision: 0,
+    showUnit: true,
+    prefix: "",
+    suffix: "",
+    suffixMode: OUTPUT_SUFFIX_MODES.SYMBOL
+  }),
+  "volume:detail-milliliter": createPreset({
+    id: "volume:detail-milliliter",
+    quantity: QUANTITY_TYPES.VOLUME,
+    name: "Detailed Volume (mL)",
+    description: "Milliliter output for fluids, containers and small vessel volumes.",
+    unit: UNIT_TOKENS.MILLILITER,
+    precision: 1,
+    showUnit: true,
+    prefix: "",
+    suffix: "",
+    suffixMode: OUTPUT_SUFFIX_MODES.CODE
+  }),
+  "volume:schedule-cubic-foot": createPreset({
+    id: "volume:schedule-cubic-foot",
+    quantity: QUANTITY_TYPES.VOLUME,
+    name: "Volume Schedule (ft3)",
+    description: "Cubic-foot output for imperial takeoffs, tanks and building volumes.",
+    unit: UNIT_TOKENS.CUBIC_FOOT,
+    precision: 3,
+    showUnit: true,
+    prefix: "",
+    suffix: "",
+    suffixMode: OUTPUT_SUFFIX_MODES.SYMBOL
   })
 });

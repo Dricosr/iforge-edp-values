@@ -96,6 +96,16 @@ console.log(preview.previews.display);
 // "7.200 m"
 ```
 
+Every supported unit has at least one output preset. Velocity includes the three fundamental options `m/s`, `km/h` and `ft/s`:
+
+```js
+const air = createValuePreview({
+  parameter: PARAMETER_SAMPLES["velocity:duct-air"],
+  output: { presetId: "velocity:foot-per-second" }
+});
+console.log(air.previews.display); // "14.764 ft/s"
+```
+
 ### Storage DTO
 
 ```js
